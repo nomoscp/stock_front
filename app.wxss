@@ -1,0 +1,33 @@
+page {
+  /* 品牌色 & 语义色 */
+  --primary: #0055ff;       /* 金融蓝 */
+  --up: #e1251b;            /* 涨 - 红 */
+  --down: #00b578;          /* 跌 - 绿 */
+  --text-main: #1d2129;     /* 主标题黑 */
+  --text-sub: #86909c;      /* 次级灰 */
+  --bg-page: #f5f6f8;       /* 页面底色 */
+  --bg-card: #ffffff;       /* 卡片白 */
+
+  background-color: var(--bg-page);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40rpx;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: var(--bg-card);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 20rpx 24rpx; /* 上下20，左右24 */
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.02);
+}
+
+/* 涨跌通用类 */
+.up { color: var(--up) !important; }
+.down { color: var(--down) !important; }

@@ -1,0 +1,285 @@
+/* pages/stock/stock.wxss */
+
+/* =================================
+   1. 全局重置与基础变量
+   ================================= */
+   page {
+    --primary: #2962ff;
+    --text-main: #1f2937;
+    --text-sub: #6b7280;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+    --red: #ef4444;
+    --green: #10b981;
+    
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+    
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: hidden; 
+  }
+  
+  view, text, scroll-view, picker, input, image {
+    box-sizing: border-box;
+  }
+  
+  /* 容器布局 */
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center; /* 强制子元素居中 */
+    
+    min-height: 100vh;
+    width: 100%;
+    
+    padding-top: 0 !important;
+    /* 预留底部高度 */
+    padding-bottom: calc(420rpx + env(safe-area-inset-bottom));
+  }
+  
+  /* =================================
+     2. 顶部标题区
+     ================================= */
+  .page-header {
+    /* [核心修复] 不用 padding 挤压，而是直接定宽居中 */
+    /* 宽度 = 100% - 40rpx (左右各20rpx) */
+    width: calc(100% - 40rpx);
+    margin: 0 auto;
+    
+    padding: 20rpx 0 10rpx; /* 上下padding保留，左右为0 */
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+  }
+  
+  .header-symbol {
+    font-size: 60rpx;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -1rpx;
+    margin-right: 16rpx;
+    line-height: 1.2; 
+  }
+  
+  .tag {
+    background-color: #e3f2fd; 
+    color: var(--primary);
+    font-size: 22rpx;
+    padding: 6rpx 14rpx;
+    border-radius: 8rpx;
+    font-weight: 700;
+    border: 1px solid rgba(41, 98, 255, 0.1);
+    white-space: nowrap;
+    margin-top: 10rpx;
+  }
+  
+  /* =================================
+     3. 内容区域
+     ================================= */
+  .content-area {
+    /* [核心修复] 容器本身占满，内部元素负责居中 */
+    width: 100%;
+    padding: 0 0 30rpx; /* 移除左右 padding */
+  }
+  
+  /* --- 卡片通用样式 --- */
+  .card {
+    background: var(--card-bg);
+    border-radius: 24rpx;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24rpx;
+    
+    /* [核心修复] 所有卡片强制宽度并居中 */
+    /* 宽度 = 屏幕宽度 - 左右边距(20rpx*2) */
+    width: calc(100% - 40rpx); 
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* 价格卡片 */
+  .price-card { text-align: center; padding: 40rpx 30rpx; }
+  .price-header { font-size: 24rpx; color: var(--text-sub); margin-bottom: 12rpx; }
+  .price-big { font-size: 84rpx; font-weight: 700; color: var(--text-main); line-height: 1; margin-bottom: 40rpx; letter-spacing: -2rpx; }
+  
+  .price-grid { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    background-color: #f9fafb; 
+    border-radius: 16rpx; 
+    padding: 24rpx; 
+  }
+  
+  .grid-item { 
+    flex: 1 1 0%; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+  }
+  
+  .line { width: 2rpx; height: 60rpx; background-color: #e5e7eb; }
+  .grid-label { font-size: 22rpx; color: var(--text-sub); margin-bottom: 8rpx; }
+  .grid-val { font-size: 30rpx; font-weight: 600; }
+  .red { color: var(--red); }
+  .green { color: var(--green); }
+  
+  /* 支撑阻力双卡片 */
+  .dual-card-row { 
+    display: flex; 
+    justify-content: space-between; 
+    gap: 20rpx; 
+    margin-bottom: 24rpx; 
+    
+    /* [核心修复] 双卡片容器也要定宽居中 */
+    width: calc(100% - 40rpx);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* 注意：.card 样式已经覆盖了 margin-left/right auto，
+     但 dual-card-row 里面的 small-card 不需要 margin auto，
+     因为它们是被 flex 布局控制的。
+     我们需要重置 small-card 的 margin 和 width。
+  */
+  .small-card { 
+    flex: 1; /* 自动平分 */
+    width: auto; /* 重置宽度 */
+    margin: 0;   /* 重置外边距 */
+    
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 30rpx; 
+  }
+  
+  .support-bg { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); }
+  .resistance-bg { background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%); }
+  .card-label { font-size: 22rpx; color: var(--text-sub); margin-bottom: 10rpx; opacity: 0.8; }
+  .card-val { font-size: 36rpx; font-weight: 700; }
+  .theme-green { color: var(--green); }
+  .theme-red { color: var(--red); }
+  
+  /* 列表卡片 */
+  .list-card { padding: 0; overflow: hidden; }
+  .list-title { padding: 30rpx 30rpx 20rpx; font-size: 30rpx; font-weight: 600; color: var(--text-main); }
+  .list-header-row { display: flex; justify-content: space-between; padding: 0 30rpx 20rpx; font-size: 22rpx; color: var(--text-sub); border-bottom: 1rpx solid #f3f4f6; }
+  .list-row { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 30rpx; border-bottom: 1rpx solid #f9fafb; }
+  .list-row:last-child { border-bottom: none; }
+  .row-price { font-size: 28rpx; font-weight: 600; color: var(--text-main); width: 140rpx; }
+  .row-bar-box { flex: 1; display: flex; align-items: center; }
+  .progress-bg { flex: 1; height: 12rpx; background-color: #f3f4f6; border-radius: 6rpx; overflow: hidden; margin-right: 20rpx; }
+  .progress-fill { height: 100%; background-color: var(--primary); border-radius: 6rpx; opacity: 0.8; }
+  .row-count { width: 50rpx; text-align: right; font-size: 24rpx; color: var(--text-sub); }
+  
+  /* =================================
+     4. 底部超级控制台
+     ================================= */
+  .bottom-dock {
+    position: fixed;
+    bottom: 0; 
+    /* [核心修复] 使用 left:0 right:0 替代 width:100% 以防溢出 */
+    left: 0; 
+    right: 0;
+    width: auto;
+    
+    background-color: #fff;
+    box-shadow: 0 -8rpx 30rpx rgba(0, 0, 0, 0.08);
+    z-index: 100;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx; 
+    
+    padding: 30rpx 20rpx; /* 窄边距 20rpx */
+    padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+    
+    border-top-left-radius: 32rpx;
+    border-top-right-radius: 32rpx;
+  }
+  
+  /* Tabs */
+  .dock-tabs-scroll {
+    display: flex;
+    flex-direction: row;
+    white-space: nowrap;
+    width: 100%;
+    height: 72rpx; 
+  }
+  .dock-tab-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 80rpx;
+    height: 72rpx;
+    padding: 0 24rpx;
+    margin-right: 16rpx;
+    border-radius: 36rpx;
+    background-color: #f3f4f6;
+    color: var(--text-sub);
+    font-size: 28rpx;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .dock-tab-item.active {
+    background-color: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4rpx 12rpx rgba(41, 98, 255, 0.3);
+  }
+  
+  /* 下单输入 */
+  .dock-input-row {
+    display: flex;
+    align-items: center;
+    background-color: #f9fafb;
+    padding: 10rpx 10rpx 10rpx 24rpx;
+    border-radius: 48rpx; 
+    border: 1px solid #ebedf0;
+  }
+  .dock-label { font-size: 28rpx; color: var(--text-main); font-weight: 500; flex-shrink: 0; }
+  .dock-input { flex: 1; height: 72rpx; text-align: center; font-size: 36rpx; font-weight: 700; color: var(--primary); margin: 0 10rpx; }
+  .dock-query-btn {
+    background-color: var(--text-main);
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: 600;
+    padding: 0 32rpx;
+    height: 72rpx;
+    line-height: 72rpx;
+    border-radius: 36rpx;
+    flex-shrink: 0;
+  }
+  .order-btn { background-color: var(--primary); }
+  .dock-query-btn:active { opacity: 0.9; transform: scale(0.98); }
+  
+  /* 切换股票 */
+  .dock-picker-full { width: 100%; }
+  .dock-main-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--text-main);
+    color: #fff;
+    height: 100rpx;
+    border-radius: 50rpx;
+    padding: 0 30rpx 0 16rpx;
+    box-shadow: 0 8rpx 20rpx rgba(31, 41, 55, 0.25);
+    transition: all 0.2s;
+  }
+  .dock-main-btn:active { transform: scale(0.98); opacity: 0.95; }
+  .dock-icon-box { width: 72rpx; height: 72rpx; background-color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 20rpx; }
+  .dock-btn-text { flex: 1; font-size: 32rpx; font-weight: 600; letter-spacing: 1rpx; }
+  .dock-arrow { color: #9ca3af; font-size: 24rpx; margin-left: 20rpx; }
+  
+  /* 状态 */
+  .status-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120rpx 0; color: #9ca3af; font-size: 26rpx; }
+  .empty-icon { width: 120rpx; height: 120rpx; margin-bottom: 20rpx; opacity: 0.5; }
+  .loading-spinner { width: 40rpx; height: 40rpx; border: 4rpx solid #e5e7eb; border-top: 4rpx solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20rpx; }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

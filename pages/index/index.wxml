@@ -1,0 +1,120 @@
+<view class="container">
+  <view class="asset-card">
+    <view class="row-header">
+      <view class="label-group">
+        <text class="label-text">总资产 (USD)</text>
+      </view>
+    </view>
+    
+    <view class="row-main">
+      <view class="main-left">
+        <view class="big-number">{{accountInfos.netAssets}}</view>
+      </view>
+      <!-- <view class="main-right">
+        <view class="sub-label-row"><text class="sub-label">当日盈亏</text></view>
+        <view class="sub-value {{dailyProfitValue >= 0 ? 'text-orange' : 'text-green'}}">
+          {{dailyProfit}}
+        </view>
+      </view> -->
+    </view>
+
+    <view class="row-footer">
+      <view class="col-item align-left">
+        <view class="col-label">持仓总市值</view>
+        <view class="col-value">{{accountInfos.netAssets-accountInfos.totalCash}}</view>
+      </view>
+      <view class="col-item align-center">
+        <view class="col-label">持仓总盈亏</view>
+        <view class="col-value {{accountInfos.totalProfitAndLoss >= 0 ? 'text-orange' : 'text-green'}}">
+          {{accountInfos.totalProfitAndLoss}}
+        </view>
+      </view>
+      <view class="col-item align-right">
+        <view class="col-label">现金</view>
+        <view class="col-value">{{accountInfos.totalCash}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-holdings">
+    
+    <view class="tab-header">
+      <view class="tab-item active">
+        持仓分布 
+      </view>
+    </view>
+
+    <view class="account-summary">
+      <view class="acc-title-row">
+        <image src="https://img.icons8.com/color/48/usa.png" class="icon-flag"></image>
+        <text class="acc-name">美股 {{accountValue}}</text>
+        </view>
+      <view class="acc-stats-row">
+        <view class="acc-stat-item">
+          <text class="label">持仓市值</text>
+          <text class="val">{{marketValue}}</text>
+        </view>
+        <view class="acc-stat-item center">
+          <text class="label">持仓盈亏</text>
+          <text class="val text-green">{{totalProfit}}</text>
+        </view>
+        <view class="acc-stat-item right">
+          <text class="label">当日盈亏</text>
+          <text class="val text-orange">{{dailyProfit}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-header">
+      <view class="th col-1">名称/代码</view>
+      <view class="th col-2">市值/数量 <view class="sort-icon">⇅</view></view>
+      <view class="th col-3">现价/成本 <view class="sort-icon">⇅</view></view>
+      <view class="th col-4">当日盈亏 <view class="sort-icon">⇅</view></view>
+    </view>
+
+    <block wx:for="{{holdings}}" wx:key="id">
+      <view class="group-row" catchtap="toggleGroup" data-index="{{index}}">
+        <view class="group-left">
+          <image src="https://img.icons8.com/ios-glyphs/30/000000/expand-arrow--v1.png" class="icon-chevron {{item.expanded ? 'expanded' : ''}}"></image>
+          <text class="group-name">{{item.name}}</text>
+          <text class="group-count">({{item.count}})</text>
+        </view>
+        <view class="group-mid">{{item.totalValue}}</view>
+        <view class="group-right {{item.totalDailyProfitVal >= 0 ? 'text-orange' : 'text-green'}}">
+          {{item.totalDailyProfit}}
+        </view>
+      </view>
+
+      <view class="children-container" wx:if="{{item.expanded}}">
+        <block wx:for="{{item.children}}" wx:key="symbol" wx:for-item="child">
+          <view class="child-row">
+            <view class="td col-1">
+              <view class="td-top">{{child.name}}</view>
+              <view class="td-bot">{{child.symbol}}</view>
+            </view>
+            <view class="td col-2">
+              <view class="td-top">{{child.marketValue}}</view>
+              <view class="td-bot">{{child.quantity}}</view>
+            </view>
+            <view class="td col-3">
+              <view class="td-top">{{child.currentPrice}}</view>
+              <view class="td-bot">{{child.costPrice}}</view>
+            </view>
+            <view class="td col-4">
+              <view class="td-top {{child.dailyProfitVal >= 0 ? 'text-orange' : 'text-green'}}">
+                {{child.dailyProfitVal >= 0 ? '+' : ''}}{{child.dailyProfit}}
+              </view>
+              <view class="td-bot {{child.dailyProfitVal >= 0 ? 'text-orange' : 'text-green'}}">
+                {{child.dailyProfitPercent}}
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view class="divider-thin"></view>
+    </block>
+
+  </view>
+  
+  <view style="height: 40rpx;"></view>
+</view>

@@ -1,0 +1,108 @@
+<view class="container">
+  
+  <view class="page-header">
+    <text class="header-symbol">{{selectedSymbol || '---'}}</text>
+    <view wx:if="{{selectedSymbol}}" class="tag">US</view>
+  </view>
+
+  <view class="content-area">
+    <view wx:if="{{loading}}" class="status-box">
+      <view class="loading-spinner"></view>
+      <text>正在获取最新行情...</text>
+    </view>
+    
+    <view wx:elif="{{!stockData}}" class="status-box empty">
+      <image class="empty-icon" src="https://img.icons8.com/ios/100/cccccc/combo-chart.png" mode="aspectFit"/>
+      <text>请点击底部按钮选择股票</text>
+    </view>
+
+    <block wx:else>
+      <view class="card price-card">
+        <view class="price-header">当前最新价格</view>
+        <view class="price-big">{{stockData.currentPrice}}</view>
+        <view class="price-grid">
+          <view class="grid-item">
+            <text class="grid-label">今日最高</text>
+            <text class="grid-val red">↑ {{stockData.todayMax}}</text>
+          </view>
+          <view class="line"></view>
+          <view class="grid-item">
+            <text class="grid-label">今日最低</text>
+            <text class="grid-val green">↓ {{stockData.todayMin}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="dual-card-row">
+        <view class="card small-card support-bg">
+          <text class="card-label">支撑位 Support</text>
+          <text class="card-val theme-green">{{stockData.currentSupport}}</text>
+        </view>
+        <view class="card small-card resistance-bg">
+          <text class="card-label">阻力位 Resistance</text>
+          <text class="card-val theme-red">{{stockData.currentResistance}}</text>
+        </view>
+      </view>
+
+      <view class="card list-card">
+        <view class="list-title">筹码/支撑分布详情</view>
+        <view class="list-header-row">
+          <text>价格 (Price)</text>
+          <text>强度 (Weight)</text>
+        </view>
+        <block wx:for="{{stockData.srps}}" wx:key="index">
+          <view class="list-row">
+            <text class="row-price">{{item.price}}</text>
+            <view class="row-bar-box">
+              <view class="progress-bg">
+                <view class="progress-fill" style="width: {{item.count*10}}%;"></view>
+              </view>
+              <text class="row-count">{{item.count}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view style="height: 40rpx;"></view>
+    </block>
+  </view>
+
+  <view class="bottom-dock">
+    
+    <scroll-view scroll-x enable-flex class="dock-tabs-scroll">
+      <block wx:for="{{daysOptions}}" wx:key="index">
+        <view 
+          class="dock-tab-item {{item === queryDays ? 'active' : ''}}" 
+          bindtap="onTabChange" 
+          data-index="{{index}}">
+          {{item}}天
+        </view>
+      </block>
+    </scroll-view>
+
+    <!-- <view class="dock-input-row">
+      <text class="dock-label">下单数量</text>
+      <input 
+        class="dock-input"
+        type="number" 
+        placeholder="0"
+        value="{{orderQuantity}}"
+        bindinput="onInputOrder"
+        bindconfirm="onPlaceOrder"
+      />
+      <text class="dock-label">股</text>
+      <view class="dock-query-btn order-btn" bindtap="onPlaceOrder">立即下单</view>
+    </view> -->
+
+    <picker bindchange="onSymbolChange" value="{{selectedSymbolIndex}}" range="{{symbolList}}" class="dock-picker-full">
+      <view class="dock-main-btn">
+        <view class="dock-icon-box">
+          <image class="dock-icon" src="https://img.icons8.com/fluency/96/bullish.png" mode="aspectFit" />
+        </view>
+        <text class="dock-btn-text">切换股票 / Switch Symbol</text>
+        <view class="dock-arrow">▲</view>
+      </view>
+    </picker>
+
+  </view>
+
+</view>

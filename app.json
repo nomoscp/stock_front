@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/orders/orders",
+    "pages/analysis/analysis"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "我对钱豪无兴趣",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f8"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#0055ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "持仓订单",
+        "iconPath": "image/orders.png",
+        "selectedIconPath": "image/orders_active.png"
+      },
+      {
+        "pagePath": "pages/analysis/analysis",
+        "text": "阻力分析",
+        "iconPath": "image/chart.png",
+        "selectedIconPath": "image/chart_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
